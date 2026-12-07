@@ -550,7 +550,7 @@ jobs:
           
           # 构建命令行参数
           FORCE_RUN_ARG=""
-          if [ "${{ github.event.inputs.force_run }}" = "true" ]; then
+          if [ "${{ github.event.inputs.force_run }}" = "true" ] || [ "$(TZ=Asia/Shanghai date +%u)" -ge 6 ]; then  # 周末触发=周五定时被延迟跨天，强制运行防报告被交易日检查吞掉
             FORCE_RUN_ARG="--force-run"
             echo "⚡ 已启用强制运行模式（跳过交易日检查）"
           fi
